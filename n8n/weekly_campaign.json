@@ -25,6 +25,17 @@
       }
     },
     {
+      "id": "4",
+      "name": "Run now",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        500
+      ],
+      "parameters": {}
+    },
+    {
       "id": "2",
       "name": "Draft campaign",
       "type": "n8n-nodes-base.httpRequest",
@@ -87,6 +98,17 @@
         [
           {
             "node": "Ask a person to review",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run now": {
+      "main": [
+        [
+          {
+            "node": "Draft campaign",
             "type": "main",
             "index": 0
           }

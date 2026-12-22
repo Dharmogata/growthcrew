@@ -333,3 +333,5 @@ def test_n8n_files_are_wired_and_call_real_endpoints(path):
     urls = [n["parameters"]["url"] for n in flow["nodes"] if n["type"].endswith("httpRequest")]
     assert {u.split("}}")[1] for u in urls if "GROWTHCREW_URL" in u} <= {"/runs", "/leads"}
     assert "Bearer {{" in path.read_text() and "xoxb" not in path.read_text()
+    # n8n registers a production webhook URL only for nodes that carry a webhookId
+    assert all(n.get("webhookId") for n in flow["nodes"] if n["type"].endswith(".webhook"))

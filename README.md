@@ -76,9 +76,26 @@ all 40 campaigns. Only the writer's tasks change between campaigns.
 
 `growthcrew serve --webhook <url>` exposes an HTTP API protected by `GROWTHCREW_TOKEN`. Two workflows are in `n8n/`: a weekly campaign that asks for review in Slack, and lead intake that alerts sales about hot leads. They need `GROWTHCREW_URL`, `GROWTHCREW_TOKEN` and `SLACK_WEBHOOK_URL`.
 
+**Run in n8n 2.50.17** (npm install on Node 24, local Slack stand-in, stand-in model):
+
+| Workflow | What happened |
+| --- | --- |
+| weekly campaign | "Run now" → `POST /runs` drafted 7 items → Slack got "7 drafts to review, 0 need a human" |
+| lead intake | a trial request with pricing visits and a 30-day deadline scored 80 (hot) and reached Slack with its reasons; a bare sign-up scored 0 (nurture) and did not |
+
+Running them found two problems the structure test could not:
+
+- **n8n 2.x blocks `$env` in expressions by default.** Start n8n with
+  `N8N_BLOCK_ENV_ACCESS_IN_NODE=false`, or move the URL and token into an n8n credential.
+- **A Webhook node needs a `webhookId`.** Without one the workflow published but its
+  production URL returned 404. Exports from the n8n editor include it; the hand-written
+  file did not.
+
+The weekly workflow also gained a manual "Run now" trigger next to the Monday schedule, so it can be run on demand and from the CLI (`n8n execute` needs a manual trigger).
+
 ## Not verified yet
 
-- The n8n files are checked for structure and endpoints by a test, but have not been run in n8n.
+- n8n was run on one machine against local stand-ins for Slack and the model, not a real Slack workspace.
 - HubSpot sync is tested against a local stub, not a live account. It expects two custom contact properties, `growthcrew_score` and `growthcrew_tier`.
 - No run with a real LLM is reported here.
 
