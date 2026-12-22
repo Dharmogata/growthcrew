@@ -59,6 +59,7 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--price-out", type=float, default=0, help="USD per 1M completion tokens")
     p = sub.add_parser("experiment", help="A/B result: conversions and visitors for A, then B")
     p.add_argument("counts", type=int, nargs=4, metavar=("CONV_A", "N_A", "CONV_B", "N_B"))
+    sub.add_parser("hubspot-setup", help="create the custom contact properties (HUBSPOT_TOKEN)")
     sub.add_parser("hubspot-sync", help="push scored leads (HUBSPOT_TOKEN)")
     p = sub.add_parser("serve", help="HTTP API for n8n (GROWTHCREW_TOKEN)")
     p.add_argument("--port", type=int, default=8080)
@@ -106,6 +107,9 @@ def main(argv: list[str] | None = None) -> int:
         for r in crew(store, args.price_in, args.price_out):
             print(f"{r['agent']:<11}{r['tasks']:>6}{r['calls']:>7}{r['first_pass']:>12.0%}"
                   f"{r['escalated']:>11}{r['tokens']:>9}{r['cost']:>9.4f}  {r['top_problem']}")
+    elif args.command == "hubspot-setup":
+        for line in HubSpot(os.environ["HUBSPOT_TOKEN"]).setup():
+            print(line)
     elif args.command == "hubspot-sync":
         print(f"{HubSpot(os.environ['HUBSPOT_TOKEN']).sync(store)} leads synced")
     elif args.command == "serve":

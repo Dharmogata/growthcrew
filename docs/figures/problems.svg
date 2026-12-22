@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="342" viewBox="0 0 760 342" role="img" aria-label="Problems the checks found in agent drafts" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>
+<title>Problems the checks found in agent drafts</title>
+<rect width="760" height="342" rx="8" fill="#ffffff"/>
+<text x="24" y="32" font-size="16" fill="#191919" text-anchor="start" font-weight="600">What the checks sent back</text>
+<text x="24" y="52" font-size="12" fill="#666666" text-anchor="start">Drafts rejected per kind of problem, first and repeat attempts, 40 campaigns. One draft can have several problems.</text>
+<text x="276" y="98" font-size="12" fill="#191919" text-anchor="end">outreach does not say who is writing</text>
+<g><title>outreach does not say who is writing: 80 drafts</title><path d="M290,84 H696 Q700,84 700,88 V100 Q700,104 696,104 H290 Z" fill="#257de0"/></g>
+<text x="708" y="98" font-size="12" fill="#191919" text-anchor="start">80</text>
+<text x="276" y="132" font-size="12" fill="#191919" text-anchor="end">theme cites a note that does not exist</text>
+<g><title>theme cites a note that does not exist: 40 drafts</title><path d="M290,118 H491 Q495,118 495,122 V134 Q495,138 491,138 H290 Z" fill="#257de0"/></g>
+<text x="503" y="132" font-size="12" fill="#191919" text-anchor="start">40</text>
+<text x="276" y="166" font-size="12" fill="#191919" text-anchor="end">number not backed by a cited fact</text>
+<g><title>number not backed by a cited fact: 21 drafts</title><path d="M290,152 H393.6 Q397.6,152 397.6,156 V168 Q397.6,172 393.6,172 H290 Z" fill="#257de0"/></g>
+<text x="405.6" y="166" font-size="12" fill="#191919" text-anchor="start">21</text>
+<text x="276" y="200" font-size="12" fill="#191919" text-anchor="end">link missing its UTM tags</text>
+<g><title>link missing its UTM tags: 17 drafts</title><path d="M290,186 H373.1 Q377.1,186 377.1,190 V202 Q377.1,206 373.1,206 H290 Z" fill="#257de0"/></g>
+<text x="385.1" y="200" font-size="12" fill="#191919" text-anchor="start">17</text>
+<text x="276" y="234" font-size="12" fill="#191919" text-anchor="end">cites a brand fact that does not exist</text>
+<g><title>cites a brand fact that does not exist: 17 drafts</title><path d="M290,220 H373.1 Q377.1,220 377.1,224 V236 Q377.1,240 373.1,240 H290 Z" fill="#257de0"/></g>
+<text x="385.1" y="234" font-size="12" fill="#191919" text-anchor="start">17</text>
+<text x="276" y="268" font-size="12" fill="#191919" text-anchor="end">absolute claim (guaranteed, 100%)</text>
+<g><title>absolute claim (guaranteed, 100%): 10 drafts</title><path d="M290,254 H337.2 Q341.2,254 341.2,258 V270 Q341.2,274 337.2,274 H290 Z" fill="#257de0"/></g>
+<text x="349.2" y="268" font-size="12" fill="#191919" text-anchor="start">10</text>
+<text x="276" y="302" font-size="12" fill="#191919" text-anchor="end">post over the channel length limit</text>
+<g><title>post over the channel length limit: 5 drafts</title><path d="M290,288 H311.6 Q315.6,288 315.6,292 V304 Q315.6,308 311.6,308 H290 Z" fill="#257de0"/></g>
+<text x="323.6" y="302" font-size="12" fill="#191919" text-anchor="start">5</text>
+<line x1="290" y1="78" x2="290" y2="312" stroke="#c2c2c2" stroke-width="1"/>
+</svg>

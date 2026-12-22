@@ -268,6 +268,17 @@ def test_hubspot_sync_batches_and_only_sends_changes():
         assert seen[0][0] == "/crm/v3/objects/contacts/batch/upsert"
 
 
+def test_hubspot_setup_creates_properties_and_tolerates_existing_ones():
+    with recorder() as (url, seen):
+        assert HubSpot("t", url).setup() == ["created growthcrew_score", "created growthcrew_tier"]
+        assert {p for p, _, _ in seen} == {"/crm/v3/properties/contacts"}
+        assert seen[0][1]["Authorization"] == "Bearer t"
+    with recorder(409) as (url, _):
+        assert HubSpot("t", url).setup()[0].startswith("exists")
+    with recorder(403) as (url, _), pytest.raises(urllib.error.HTTPError):
+        HubSpot("t", url).setup()
+
+
 # -- experiments ----------------------------------------------------------------
 def test_experiment_refuses_to_name_a_winner_on_noise():
     small = experiment(20, 400, 28, 400)

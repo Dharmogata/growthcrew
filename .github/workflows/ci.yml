@@ -14,3 +14,8 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: pytest -q
       - run: python examples/corpus_eval.py
+      - name: README numbers and figures must match a fresh run
+        if: matrix.python == '3.12'
+        run: |
+          python examples/make_figures.py
+          git diff --exit-code -- docs/figures

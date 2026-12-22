@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="388" viewBox="0 0 760 388" role="img" aria-label="Claim-check verdicts on hand-labelled copy" font-family='system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'>
+<title>Claim-check verdicts on hand-labelled copy</title>
+<rect width="760" height="388" rx="8" fill="#ffffff"/>
+<text x="24" y="32" font-size="16" fill="#191919" text-anchor="start" font-weight="600">The claim checks on 30 hand-labelled lines of copy</text>
+<text x="24" y="52" font-size="12" fill="#666666" text-anchor="start">Deterministic rules only. Every miss is a claim with no digit or trigger word, which is why a person approves everything.</text>
+<rect x="150" y="77" width="10" height="10" rx="2" fill="#257de0"/>
+<text x="166" y="86" font-size="12" fill="#666666" text-anchor="start">right verdict</text>
+<rect x="270" y="77" width="10" height="10" rx="2" fill="#f47230"/>
+<text x="286" y="86" font-size="12" fill="#666666" text-anchor="start">wrong verdict</text>
+<text x="136" y="130" font-size="13" fill="#191919" text-anchor="end">should be rejected</text>
+<text x="136" y="146" font-size="11" fill="#666666" text-anchor="end">18 lines</text>
+<g><title>should be rejected: 12 caught</title><rect x="150" y="112" width="378" height="28" rx="4" fill="#257de0"/></g>
+<text x="158" y="130" font-size="12" fill="#ffffff" text-anchor="start" font-weight="600">12 caught</text>
+<g><title>should be rejected: 6 missed</title><rect x="530" y="112" width="190" height="28" rx="4" fill="#f47230"/></g>
+<text x="538" y="130" font-size="12" fill="#ffffff" text-anchor="start" font-weight="600">6 missed</text>
+<text x="136" y="182" font-size="13" fill="#191919" text-anchor="end">should pass</text>
+<text x="136" y="198" font-size="11" fill="#666666" text-anchor="end">12 lines</text>
+<g><title>should pass: 10 passed</title><rect x="150" y="164" width="314.7" height="28" rx="4" fill="#257de0"/></g>
+<text x="158" y="182" font-size="12" fill="#ffffff" text-anchor="start" font-weight="600">10 passed</text>
+<g><title>should pass: 2 false alarms</title><rect x="466.7" y="164" width="63.3" height="28" rx="4" fill="#f47230"/></g>
+<text x="538" y="182" font-size="12" fill="#191919" text-anchor="start">2 false alarms</text>
+<text x="24" y="238" font-size="12" fill="#191919" text-anchor="start" font-weight="600">Missed:</text>
+<text x="84" y="238" font-size="12" fill="#666666" text-anchor="start">Nine out of ten learners become fluent.</text>
+<text x="84" y="256" font-size="12" fill="#666666" text-anchor="start">열 명 중 아홉 명이 유창해졌습니다.</text>
+<text x="84" y="274" font-size="12" fill="#666666" text-anchor="start">You will be fluent by summer, no question.</text>
+<text x="84" y="292" font-size="12" fill="#666666" text-anchor="start">&quot;This changed my life!&quot; says Sarah, a Lantern student.</text>
+<text x="84" y="310" font-size="12" fill="#666666" text-anchor="start">Speaking groups of 4, taught only by Harvard professors.</text>
+<text x="84" y="328" font-size="12" fill="#666666" text-anchor="start">The number one English school in Korea.</text>
+</svg>

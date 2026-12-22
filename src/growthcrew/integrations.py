@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import urllib.error
 import urllib.request
 
 from .store import Store
@@ -26,8 +27,31 @@ def webhook_sender(url: str):
 class HubSpot:
     """Upserts leads by email through the CRM v3 batch endpoint (100 per call)."""
 
+    PROPERTIES = [
+        {"name": "growthcrew_score", "label": "growthcrew score", "type": "number",
+         "fieldType": "number", "groupName": "contactinformation",
+         "description": "Lead score 0-100 from growthcrew's rules"},
+        {"name": "growthcrew_tier", "label": "growthcrew tier", "type": "string",
+         "fieldType": "text", "groupName": "contactinformation",
+         "description": "hot, warm or nurture"},
+    ]
+
     def __init__(self, token: str, base_url: str = "https://api.hubapi.com"):
         self.token, self.base_url = token, base_url.rstrip("/")
+
+    def setup(self) -> list[str]:
+        """Create the two custom contact properties sync writes. Safe to run twice."""
+        done = []
+        for prop in self.PROPERTIES:
+            try:
+                post_json(f"{self.base_url}/crm/v3/properties/contacts", prop,
+                          {"Authorization": f"Bearer {self.token}"})
+                done.append(f"created {prop['name']}")
+            except urllib.error.HTTPError as error:
+                if error.code != 409:            # 409: the property already exists
+                    raise
+                done.append(f"exists  {prop['name']}")
+        return done
 
     def sync(self, store: Store) -> int:
         rows = store.all("SELECT * FROM leads WHERE synced=0 ORDER BY email")

@@ -1,0 +1,50 @@
+{
+  "campaigns": 40,
+  "first_drafts": 280,
+  "first_drafts_rejected": 134,
+  "fixed_and_queued": 133,
+  "handed_to_a_person": 1,
+  "creators_skipped": 80,
+  "distinct_outreach_drafts": 4,
+  "outcomes": {
+    "outreach": {
+      "try 1": 80,
+      "try 2": 80
+    },
+    "researcher": {
+      "try 2": 40
+    },
+    "strategist": {
+      "try 1": 40
+    },
+    "writer": {
+      "escalated": 1,
+      "try 1": 66,
+      "try 2": 44,
+      "try 3": 9
+    }
+  },
+  "problems": {
+    "outreach does not say who is writing": 80,
+    "theme cites a note that does not exist": 40,
+    "number not backed by a cited fact": 21,
+    "link missing its UTM tags": 17,
+    "cites a brand fact that does not exist": 17,
+    "absolute claim (guaranteed, 100%)": 10,
+    "post over the channel length limit": 5
+  },
+  "claim_checks": {
+    "caught": 12,
+    "bad": 18,
+    "good": 12,
+    "false_alarms": 2,
+    "missed": [
+      "Nine out of ten learners become fluent.",
+      "열 명 중 아홉 명이 유창해졌습니다.",
+      "You will be fluent by summer, no question.",
+      "\"This changed my life!\" says Sarah, a Lantern student.",
+      "Speaking groups of 4, taught only by Harvard professors.",
+      "The number one English school in Korea."
+    ]
+  }
+}

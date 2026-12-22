@@ -50,9 +50,27 @@ For a real model, set `OPENAI_BASE_URL`, `OPENAI_API_KEY` and `--model` to any O
 | Handed to a person after three attempts | 1 |
 | Creators skipped for opt-out or missing consent | 80 |
 
+Every number on this page is reproduced by `python examples/make_figures.py`, which also
+draws the figures below; CI fails if a fresh run does not match what is committed
+([`docs/figures/stats.json`](docs/figures/stats.json)).
+
+![Attempts needed per agent before its checks passed](docs/figures/attempts.svg)
+
+![Problems the checks found in agent drafts](docs/figures/problems.svg)
+
+Read these as a test of the machinery, not of variety. The stand-in model decides
+whether to misbehave from the task text, and the outreach and research tasks are the
+same in every campaign. So the 160 outreach drafts are 4 distinct drafts repeated 40
+times (2 always fail for the same reason), and the researcher fails its first try in
+all 40 campaigns. Only the writer's tasks change between campaigns.
+
 **How good are the claim checks?** On 30 hand-labelled lines of copy (`examples/copy_corpus.json`) they catch **12 of 18** bad lines, with **2 false alarms** on 12 good ones. They miss claims with no digits or trigger words ("Nine out of ten learners become fluent", an invented testimonial, "taught only by Harvard professors"). That is why approval by a person is required and not optional. I wrote both the rules and the lines, so treat this as a list of known gaps, not a benchmark.
 
+![Claim-check verdicts on hand-labelled copy](docs/figures/claim_checks.svg)
+
 **A/B check.** 5% against 7% conversion with 400 visitors each is not a result (p = 0.23, about 2,210 per arm needed). The same rates with 4,000 each are (p = 0.0002).
+
+![Confidence interval of an A/B difference against sample size](docs/figures/ab_test.svg)
 
 ## n8n
 
