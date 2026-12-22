@@ -1,0 +1,8 @@
+[
+  {"email": "jiwoo@creators.example", "name": "지우", "kind": "creator", "country": "KR", "consent": 1, "profile": {"topic": "K-drama English", "followers": 42000}},
+  {"email": "haneul@creators.example", "name": "하늘", "kind": "creator", "country": "KR", "consent": 0, "profile": {"topic": "study vlogs", "followers": 18000}},
+  {"email": "sora@creators.example", "name": "소라", "kind": "creator", "country": "KR", "channel": "kakao", "consent": 1, "profile": {"topic": "office English", "followers": 9000}},
+  {"email": "ava@creators.example", "name": "Ava", "kind": "creator", "country": "US", "profile": {"topic": "food history", "followers": 65000}},
+  {"email": "ben@creators.example", "name": "Ben", "kind": "creator", "country": "US", "opted_out": 1, "profile": {"topic": "travel", "followers": 120000}},
+  {"email": "yuki@creators.example", "name": "Yuki", "kind": "creator", "country": "JP", "consent": 1, "profile": {"topic": "film clubs", "followers": 27000}}
+]

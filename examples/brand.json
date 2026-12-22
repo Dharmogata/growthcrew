@@ -1,0 +1,14 @@
+{
+  "name": "Lantern English",
+  "site": "lantern-english.example",
+  "audience": "Adults who can read English but freeze when they have to speak it",
+  "voice": "warm, specific, never shaming",
+  "sender": "Mina at Lantern English",
+  "facts": {
+    "trial": "The first lesson is free and lasts 25 minutes.",
+    "topics": "Lessons use real cultural topics such as film, food and local news.",
+    "group": "Speaking groups have at most 4 learners.",
+    "level": "Every learner gets a speaking level check before the first group."
+  },
+  "banned": ["native-like in", "bad English", "원어민처럼"]
+}
